@@ -1,5 +1,6 @@
 import HeroSection from "@/components/homepage/HeroSection";
 import ProductCard from "@/components/homepage/ProductCard";
+import TopRaisesProducts from "@/components/homepage/TopRaisesProducts";
 import { Products } from "@/type/products.type";
 
 export default async function Home() {
@@ -13,19 +14,16 @@ export default async function Home() {
 	{/* Hero Section */}
     <HeroSection />
 
-	{/*  */}
+	{/* Top Rising Products */}
 	<section>
 		<div>
-			<h2 className="text-2xl font-medium mb-2">▲ আজ দাম বেড়েছে</h2>
+			<h2 className="text-2xl font-medium mb-2 flex items-center gap-1">
+				<span className="text-red-700 text-sm -mt-1"> ▲ </span> 
+				আজ দাম বেড়েছে
+			</h2>
 		</div>
 
-		<div className="grid grid-cols-3 gap-5">
-			{
-				productData.slice(0, 6).map(
-					product => <ProductCard key={product.id} product={product} />
-				)
-			}
-		</div>
+		<TopRaisesProducts productData={productData} />
 	</section>
 
 	{/* All Products */}
