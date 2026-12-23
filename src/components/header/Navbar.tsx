@@ -1,3 +1,4 @@
+import { Nav } from "@/type/nav.type";
 import Link from "next/link";
 
 async function Navbar() {
@@ -14,7 +15,7 @@ async function Navbar() {
                         navItem => 
                         <li key={navItem.id}>
                             <Link 
-                                href={`/${navItem.slug}`} 
+                                href={`/category/${navItem.slug}`} 
                                 className="btn btn-ghost btn-sm rounded-lg text-sm">
                                 {navItem.icon} {navItem.nameBn}
                             </Link>
