@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex min-h-screen flex-col gap-10">
           <Header />
 
-          <main className="w-full max-w-6xl mx-auto flex flex-col gap-10">
+          <main className="w-full max-w-6xl mx-auto flex flex-col gap-10 flex-1">
             {children}
           </main>
 
