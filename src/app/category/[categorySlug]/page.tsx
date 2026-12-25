@@ -18,13 +18,20 @@ async function CategoryDetailPage({ params } : { params: { categorySlug: string}
     const categoryData:Products[] = await categoryRes.json();
 
 
+    // Category Length
+    const categoryLength = categoryData.length;
+
     return (
         <>
-        <CategoryTitleCard singleCategoryData={singleCategoryData} />
+        <CategoryTitleCard
+            categoryLength = {categoryLength} 
+            singleCategoryData={singleCategoryData} 
+        />
 
         <div>
-
-            <CategoryItems categoryData={categoryData} />
+            <CategoryItems 
+                categoryData={categoryData} 
+            />
         </div>
         </>
     );

@@ -2,9 +2,16 @@ import { SingleCategory } from "@/type/singleCategory.type";
 
 interface SingleCategoryTitleProps {
     singleCategoryData: SingleCategory;
+    categoryLength: number;
 }
 
-function CategoryTitleCard({ singleCategoryData } : SingleCategoryTitleProps) {
+function CategoryTitleCard({ singleCategoryData, categoryLength } : SingleCategoryTitleProps) {
+
+    // Coverting English Numbers to Bengali
+    const toBanglaNumber = (num: string) => {
+        const covertNum = parseFloat(num)
+        return new Intl.NumberFormat('bn-BD').format(covertNum);
+    };
 
     return (
         <div className="card border p-5 border-base-300 bg-base-100/95 rounded-2xl 
@@ -15,7 +22,10 @@ function CategoryTitleCard({ singleCategoryData } : SingleCategoryTitleProps) {
                 </div>
                 <div>
                     <h3 className="text-3xl font-medium">{singleCategoryData.nameBn}</h3>
-                    <p className="text-base-content/60 -mt-1">{''}টি পণ্যের আজকের দাম ও পরিবর্তন</p>
+                    <p className="text-base-content/60 -mt-1">
+                    {toBanglaNumber(
+                        categoryLength.toString()
+                    )}টি পণ্যের আজকের দাম ও পরিবর্তন</p>
                 </div>
             </div>
         </div>

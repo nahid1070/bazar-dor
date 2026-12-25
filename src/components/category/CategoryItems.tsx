@@ -22,7 +22,6 @@ function CategoryItems({ categoryData } : CategoryItemsProps) {
     }
 
     // Sorting Logic
-
     let sortedCategoryData:Products[] = [];
     
     if (sorted === 'low-to-high') {
@@ -48,10 +47,18 @@ function CategoryItems({ categoryData } : CategoryItemsProps) {
 
     }
 
+    // Coverting English Numbers to Bengali
+    const toBanglaNumber = (num: string) => {
+        const covertNum = parseFloat(num)
+        return new Intl.NumberFormat('bn-BD').format(covertNum);
+    };
+
     return (
         <>
         <div className="flex text-base-content/70 justify-between items-center py-3">
-            মোট ৫টি পণ্য দেখানো হচ্ছে
+            মোট { toBanglaNumber(
+                categoryData.length.toString()
+            ) }টি পণ্য দেখানো হচ্ছে
 
             {/* Sorting */}
             <div className="flex items-center gap-2">
