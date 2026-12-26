@@ -35,17 +35,20 @@ function ProductCard({ product } : ProductCardProps ) {
     }
 
     // Pricing Up and Down Symbol
+    const productPrice = Math.abs(product.change.pct);
+    let priceSymble = '';
+
     let priceRatio = '';
 
     if (product.change.dir === 'up') {
-        priceRatio = '▲';
+        priceSymble = ' ▲ ';
     } else if (product.change.dir === 'down') {
-        priceRatio = '▼';
+        priceSymble = ' ▼ ';
     } else{
-        priceRatio = '— 0'; 
+        priceSymble = ' — 0.'; 
     }
 
-    priceRatio = priceRatio + product.change.pct + '%';
+    priceRatio = priceSymble + productPrice + '%';
         
 
     return (
@@ -73,8 +76,11 @@ function ProductCard({ product } : ProductCardProps ) {
                     </h2>
                 </div>
 
-                <span className={`badge bg-[#F0F5F0] ${product.change.dir === 'up' 
-                    && 'text-red-700/80' } `}>
+                <span 
+                    className=
+                    {`badge bg-[#F0F5F0] ${product.change.dir === 'up' ? 
+                        'text-red-700/80' : product.change.dir === 'down' ? 
+                        'text-green-700/80' : ''} rounded-2xl `}>
                     {priceRatio}
                 </span>
             </div>

@@ -20,7 +20,11 @@ function TopDownProducts({ productData } : TopRaisesProductsProps ) {
         <div className="grid grid-cols-3 gap-5">
             {
                 topSixProducts.map(
-                    product => <ProductCard key={product.id} product={product}/>
+                    product => 
+                    <ProductCard 
+                        key={product.id} 
+                        product={product}
+                    />
                 )
             }
         </div>

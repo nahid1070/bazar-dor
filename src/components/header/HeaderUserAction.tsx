@@ -1,19 +1,23 @@
+import Link from "next/link";
+
 function HeaderUserAction() {
 
     return (
         <>
-        <button 
+        <Link
+            href={'/signin'} 
             className="btn btn-ghost text-base"
         >
             সাইন ইন
-        </button>
+        </Link>
 
-        <button 
+        <Link
+        href={'/signup'} 
             className="btn bg-[#05893e] text-white btn-md 
             rounded-lg text-base"
         >
             সাইন আপ
-        </button>
+        </Link>
         </>
     );
 }

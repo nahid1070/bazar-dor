@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 function HeroSection() {
 
@@ -19,11 +20,12 @@ function HeroSection() {
                 সর্বনিম্ন-সর্বাধিক এবং দামের পরিবর্তন এক জায়গায়।
                 </p>
 
-                <button 
-                className="btn bg-[#05893e] text-white rounded-lg text-lg font-normal mt-4"
+                <Link
+                    href={'#all-product'} 
+                    className="btn bg-[#05893e] text-white rounded-lg text-lg font-normal mt-4"
                 >
                 সব পণ্য দেখুন
-                </button>
+                </Link>
             </div>
 
             <div className="w-1/2 flex justify-end p-2">

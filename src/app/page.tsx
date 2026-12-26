@@ -33,7 +33,7 @@ export default async function Home() {
 	<section>
 		<div>
 			<h2 className="text-2xl font-medium mb-2 flex items-center gap-1">
-				<span className="text-green-700 text-sm -mt-1"> ▲ </span> 
+				<span className="text-green-700 text-sm -mt-1"> ▼ </span> 
 				আজ দাম কমেছে
 			</h2>
 		</div>
@@ -43,7 +43,7 @@ export default async function Home() {
 
 
 	{/* All Products */}
-	<section>
+	<section id="all-product">
 
 		{/* Section Title */}
 		<div>
