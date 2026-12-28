@@ -1,6 +1,79 @@
+'use client';
+
+import { signUp } from "@/lib/auth-client";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { useState } from "react";
+import toast from "react-hot-toast";
+
+interface FormType {
+    name: string;
+    email: string;
+    password: string;
+    confirmPassword?: string;
+}
+
+interface FormErrorsType {
+    allError: boolean,
+    nameError: boolean,
+    emailError: boolean,
+    passwordError: boolean,
+    confirmPasswordError: boolean
+}
 
 function SignUpage() {
+
+    // // Declaring State to Handle the Form Errors
+    // const [error, setError] = useState<FormErrorsType>({
+    //     allError: false,
+    //     nameError: false,
+    //     emailError: false,
+    //     passwordError: false,
+    //     confirmPasswordError: false
+    // });
+
+    // // Declaring State to Handle Form Data
+    // const [formSubmittedData, setformSubmittedData] = useState<FormType>();
+
+    // console.log(formSubmittedData);
+
+
+    // SignUp Form Handler
+    const singUpFormHandler = async (event: React.SubmitEvent<HTMLFormElement> ) => {
+        // Disabling Default Refresh
+        event.preventDefault();
+
+        // Getting the form data
+        const formData = new FormData(event.target);
+        const signUpData = Object.fromEntries( formData.entries() ) as unknown as FormType;
+
+        // Distructuring form's user data
+        const {name, email, password, confirmPassword} = signUpData;
+
+
+        //Creating SignUp Functionality using BetterAuth
+        const {data, error} = await signUp.email({
+            name: signUpData.name,
+            email: signUpData.email,
+            password: signUpData.password,
+
+            callbackURL: '/'
+        });
+
+        // Triggering a Toast on Success
+        if ( data ) {
+            toast.success('Signup Successful');
+
+            redirect('/');
+        }
+
+        if (error) {
+            toast.error(error.message as string);
+        }
+
+        console.log(data, error)
+        
+    }
 
     return (
         <div className="flex flex-col justify-center">
@@ -12,7 +85,7 @@ function SignUpage() {
             </p>
 
             <div className="flex justify-center mt-4">
-                <form action="">
+                <form action="" onSubmit={singUpFormHandler}>
                     <fieldset 
                         className="fieldset bg-base-100 border-base-300 
                         rounded-xl w-md border px-4 py-6 text-base flex
@@ -27,9 +100,15 @@ function SignUpage() {
                             <input 
                                 type="text"
                                 name="name" 
-                                className="input w-full rounded-lg" 
+                                className={`input w-full rounded-lg`} 
                                 placeholder="যেমন: রহিম উদ্দিন"
                             />
+                            {
+                               
+                                <span className={`text-sm text-error`}>
+                                    নাম কমপক্ষে ২ অক্ষরের হতে হবে।
+                                </span>
+                            }
                         </div>
 
                         <div>
@@ -40,7 +119,7 @@ function SignUpage() {
                             <input 
                                 type="email"
                                 name="email" 
-                                className="input w-full rounded-lg" 
+                                className={`input w-full rounded-lg `} 
                                 placeholder="you@example.com" 
                             />
                         </div>
@@ -53,8 +132,9 @@ function SignUpage() {
                             <input 
                                 type="password"
                                 name="password" 
-                                className="input w-full rounded-lg" 
+                                className={`input w-full rounded-lg`}
                                 placeholder="কমপক্ষে ৮ অক্ষর" 
+                                
                             />
                         </div>
 
@@ -66,7 +146,8 @@ function SignUpage() {
                                 type="password" 
                                 name="confirmPassword" 
                                 className="input w-full rounded-lg" 
-                                placeholder="আবার লিখুন" 
+                                placeholder="আবার লিখুন"
+                                 
                             />
                         </div>
 

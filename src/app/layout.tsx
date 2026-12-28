@@ -3,6 +3,7 @@ import { Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/footer";
+import { Toaster } from "react-hot-toast";
 
 const notoSans = Noto_Sans_Bengali({
   subsets: ['latin', 'bengali']
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
 
           <Footer />
+          <Toaster />
         </div>
       </body>
     </html>
