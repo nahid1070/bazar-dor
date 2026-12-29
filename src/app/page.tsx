@@ -47,7 +47,7 @@ export default async function Home() {
 
 		{/* Section Title */}
 		<div>
-			<h2 className="text-2xl font-medium mb-2">সব পণ্য</h2>
+			<h2 className="text-2xl font-medium lg:mb-2">সব পণ্য</h2>
 		</div>
 
 		{/* Displaying All the Products */}

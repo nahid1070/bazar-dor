@@ -8,8 +8,8 @@ async function Navbar() {
     const navData:Nav[] = await res.json();
 
     return (
-        <nav className="max-w-6xl mx-auto py-2 border-t border-base-200">
-            <ul className="flex gap-2">
+        <nav className="max-w-6xl mx-auto border-t border-base-200">
+            <ul className="flex gap-2 overflow-x-auto py-2">
                 {
                     navData.map( 
                         navItem => 

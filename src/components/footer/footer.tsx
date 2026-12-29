@@ -2,8 +2,9 @@
 function Footer() {
 
     return (
-        <footer className="border-t-base-300 bg-base-100 py-4">
-            <div className="max-w-6xl mx-auto flex justify-between items-center">
+        <footer className="border-t-base-300 bg-base-100 py-4 text-sm 
+        text-base-content/70">
+            <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
                 <div>
                     <p>বাজার দর — প্রয়োজনীয় পণ্যের দাম এক নজরে।</p>
                 </div>

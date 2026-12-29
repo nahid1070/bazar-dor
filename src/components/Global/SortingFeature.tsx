@@ -27,7 +27,7 @@ function SortingFeature({ setSorted, productDataLength } : SortingFeatureProps) 
     }
 
     return (
-        <div className="flex text-base-content/70 justify-between items-center py-3">
+        <div className="flex text-base-content/70 justify-between items-center py-2">
             মোট { toBanglaNumber(
                 productDataLength.toString()
             ) }টি পণ্য দেখানো হচ্ছে
