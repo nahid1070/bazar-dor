@@ -47,6 +47,7 @@ function ProfilePage () {
     return (
         <div className="max-w-3xl mx-auto w-full 
         flex flex-col gap-y-4">
+            {/* Title Box */}
             <div>
                 <h2 className="text-3xl font-medium">
                     আমার প্রোফাইল
@@ -55,10 +56,11 @@ function ProfilePage () {
                     আপনার অ্যাকাউন্টের তথ্য এখানে দেখুন।
                 </p>
             </div>
-
-            <div className="bg-white border border-base-300 flex 
-            justify-between items-center rounded-2xl p-5">
-                <div className="flex items-center gap-2">
+            
+            {/* User Info Box */}
+            <div className="flex flex-col md:flex-row justify-between items-center bg-white border 
+            border-base-300 rounded-2xl p-5">
+                <div className="flex flex-col md:flex-row items-center gap-2">
                     <div>
                         <CircleUserRound 
                         size={60} 
@@ -67,7 +69,7 @@ function ProfilePage () {
                         />
                     </div>
 
-                    <div>
+                    <div className="text-center md:text-left mb-2">
                         <h4 className="font-medium text-xl">
                             {session?.user.name}
                         </h4>
@@ -77,20 +79,22 @@ function ProfilePage () {
                     </div>
                 </div>
 
+                {/* SignOut Button */}
                 <button
                     onClick={signOutHandler} 
-                    className="btn btn-outline btn-error hover:text-white">
+                    className="btn btn-outline btn-error rounded-lg hover:text-white">
                     ↩︎ সাইন আউট
                 </button>
             </div>
 
+            {/* Profile Update Form */}
             <div className="card bg-white border border-base-300 rounded-2xl p-5">
                 <h3 className="text-xl font-medium">
                     নাম হালনাগাদ করুন
                 </h3>
 
-                <form action="" onSubmit={handleUpdateUser}>
-                    <fieldset className="fieldset rounded-box w-full p-4">
+                <form onSubmit={handleUpdateUser} className="w-full">
+                    <fieldset className="fieldset rounded-box w-full p-1 md:p-4">
                         <label className="label text-xl">নাম</label>
                         <input 
                             type="text" 
