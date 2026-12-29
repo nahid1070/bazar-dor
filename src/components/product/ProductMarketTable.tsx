@@ -24,8 +24,8 @@ function ProductMarketTable( { productMarket } : ProductMarketTableProps ) {
 
     return (
         <div>
-            <div className="overflow-x-auto">
-                <table className="table table-zebra border border-base-300">
+            <div className="overflow-x-auto border border-base-300 rounded-2xl">
+                <table className="table table-zebra overflow-x-auto">
                     {/* head */}
                     <thead>
                         <tr className="text-base-content/70 font-light">

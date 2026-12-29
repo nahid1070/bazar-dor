@@ -39,7 +39,7 @@ function ProductMarketSummary( { productMarket } : SummaryItemCardProps ) {
             <h2 className="text-xl font-medium mb-3">দামের সারসংক্ষেপ</h2>
 
             {/* Summary Items */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-3 gap-4">
 
                 {/* Minimum Price Card Item */}
                 <div className="bg-base-100 border border-base-300 p-5 rounded-2xl">

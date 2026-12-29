@@ -51,10 +51,11 @@ async function ProductPageTitleCard({ productDetailData } : ProductDetailCardPro
 
 
     return (
-        <div className="border px-5 py-3 border-base-300 bg-base-100/95 rounded-2xl 
-        transition ease-in-out duration-200 flex justify-between">
+        <div className="border px-5 py-4 border-base-300 bg-base-100/95 rounded-2xl 
+        transition ease-in-out duration-200 flex flex-col md:flex-row justify-between
+        gap-4">
 
-            <div className="flex gap-3 items-center">
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-3 ">
                 <div className="bg-[#F0F5F0] p-5 rounded-2xl">
                     <span className="text-4xl">
                         {productDetailData.image}
