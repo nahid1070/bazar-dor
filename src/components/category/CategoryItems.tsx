@@ -55,6 +55,7 @@ function CategoryItems({ categoryData } : CategoryItemsProps) {
 
     return (
         <>
+        {/* Sorting */}
         <div className="flex text-base-content/70 justify-between items-center py-3">
             মোট { toBanglaNumber(
                 categoryData.length.toString()
@@ -66,7 +67,7 @@ function CategoryItems({ categoryData } : CategoryItemsProps) {
                 <select
                     onChange={selectionHandler} 
                     id="sort-products" defaultValue="sort" 
-                    className="select select-md rounded-lg">
+                    className="select select-sm lg:select-md rounded-lg">
                     <option value={'default'}>ডিফল্ট</option>
                     <option value={'low-to-high'}>দাম: কম থেকে বেশি</option>
                     <option value={'high-to-low'}>দাম: বেশি থেকে কম</option>
@@ -74,7 +75,8 @@ function CategoryItems({ categoryData } : CategoryItemsProps) {
             </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-5">
+        {/* Category products */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {
                 sortedCategoryData.map(
                     product => 
