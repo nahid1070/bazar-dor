@@ -45,8 +45,7 @@ function ProfilePage () {
 
 
     return (
-        <div className="max-w-3xl mx-auto w-full 
-        flex flex-col gap-y-4">
+        <div className="max-w-3xl mx-auto w-full flex flex-col gap-y-4">
             {/* Title Box */}
             <div>
                 <h2 className="text-3xl font-medium">

@@ -20,6 +20,7 @@ export default async function Home() {
 	<section>
 		<div>
 			<h2 className="text-2xl font-medium mb-2 flex items-center gap-1">
+				
 				<span className="text-red-700 text-sm -mt-1"> ▲ </span> 
 				আজ দাম বেড়েছে
 			</h2>
