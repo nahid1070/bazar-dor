@@ -1,5 +1,5 @@
 import { Products } from "@/type/products.type";
-import ProductCard from "./ProductCard";
+import ProductCard from "../product/ProductCard";
 
 interface TopRaisesProductsProps {
     productData: Products[];

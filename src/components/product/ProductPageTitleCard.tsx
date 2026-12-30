@@ -13,40 +13,67 @@ async function ProductPageTitleCard({ productDetailData } : ProductDetailCardPro
     };
 
     // Coverting Unit to Bengali unit
-    let productUnit = 'প্রতি ';
+    const convertUnitToBengali = (product : Products) => {
 
-    switch(productDetailData.unit) {
-        case 'kg' :
-            productUnit += 'কেজি';
-        break;
+        let productUnit = '';
 
-        case 'litre' :
-            productUnit += 'লিটার';
-        break;
+        switch(product.unit) {
+            case 'kg' :
+                productUnit += 'কেজি';
+            break;
 
-        case 'dozen' :
-            productUnit += 'ডজন';
-        break;
+            case 'litre' :
+                productUnit += 'লিটার';
+            break;
 
-         case 'piece' :
-            productUnit += 'পিস';
-        break;
+            case 'dozen' :
+                productUnit += 'ডজন';
+            break;
+
+            case 'piece' :
+                productUnit += 'পিস';
+            break;
+        }
+
+        return productUnit;
+
     }
 
-    // Pricing Up and Down Symbol
-    const priceDirection = productDetailData.change.dir;
-    let priceRatioSymble = '';
-    let priceRatio = '';
+    // Making dynamic Ratio Symble
+    const dynamicRatioSymble = (symble : string) => {
 
-    if (priceDirection === 'up') {
-        priceRatioSymble = '▲';
-    } else if (priceDirection === 'down') {
-        priceRatioSymble = '▼';
-    } else{
-        priceRatioSymble = '— 0'; 
+        let ratioSymble = '';
+
+        if (symble === 'up') {
+           ratioSymble = '▲';
+
+        } else if (symble === 'down') {
+            ratioSymble = '▼';
+
+        } else{
+            ratioSymble = '— ';
+
+        }
+
+        return ratioSymble;
     }
 
-    priceRatio = priceRatioSymble + Math.abs(productDetailData.change.pct) + '%';
+    // Convert Percentage price value to Bengali
+    const covertPctToBengali = (pct : number) => {
+       // Removing the Minus
+        const positivePct = Math.abs(pct);
+
+        // Converting to Bengali
+        const covertRatioToBN = new Intl.NumberFormat('bn-BD', {
+            style: 'percent',
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 2
+            
+        }).format(positivePct / 100)
+
+
+        return covertRatioToBN;
+    }
 
 
 
@@ -66,16 +93,18 @@ async function ProductPageTitleCard({ productDetailData } : ProductDetailCardPro
                         {productDetailData.nameBn}
                     </h3>
                     <p className="text-base-content/60 -mt-1">
-                        {productUnit} · {productDetailData.categoryNameBn}
+                        প্রতি {convertUnitToBengali(productDetailData)} · {productDetailData.categoryNameBn}
                     </p>
                     <p className="text-base-content/60">
-                        গতকালের তুলনায় আজ দাম { priceDirection === 'up' ? 
-                        <b>{'বেড়েছে'}</b> : <b>{'কমেছে'}</b>}
+                        গতকালের তুলনায় আজ দাম 
+                        { productDetailData.change.dir === 'up' && <b>{' বেড়েছে'}</b>}
+                        
+                        {productDetailData.change.dir === 'down' && <b>{' কমেছে'}</b>}
+
+                        {productDetailData.change.dir === 'flat' && <b>{' অপরিবর্তিত'}</b>}
 
                         <span className="ml-1">
-                            { toBanglaNumber( 
-                                Math.abs(productDetailData.change.pct).toString() 
-                            )}%
+                            {covertPctToBengali(productDetailData.change.pct)}
                         </span>
                     </p>
                 </div>
@@ -90,9 +119,10 @@ async function ProductPageTitleCard({ productDetailData } : ProductDetailCardPro
                 </h2>
                 <p className="text-base-content/60">টাকা / কেজি</p>
 
-                <p className={`${priceDirection === 'up' && 'text-red-700'} text-green-700`}>
-                    {priceRatio}
-                </p>
+                <div className={`flex justify-center items-center ${productDetailData.change.dir === 'up' ? 'text-red-700' : productDetailData.change.dir === 'down' ? 'text-green-700' : 'text-gray-500'}`}>
+                    <span>{dynamicRatioSymble(productDetailData.change.dir)}</span> 
+                    {covertPctToBengali(productDetailData.change.pct)}
+                </div>
 
             </div>
 

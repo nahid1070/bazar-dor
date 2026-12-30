@@ -1,7 +1,7 @@
 'use client'
 
 import { Products } from "@/type/products.type";
-import ProductCard from "./ProductCard";
+import ProductCard from "../product/ProductCard";
 import SortingFeature from "../Global/SortingFeature";
 import { useState } from "react";
 

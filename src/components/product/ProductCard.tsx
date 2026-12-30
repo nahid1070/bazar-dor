@@ -75,7 +75,6 @@ function ProductCard({ product } : ProductCardProps ) {
 
 
         return covertRatioToBN;
-
     }
         
 

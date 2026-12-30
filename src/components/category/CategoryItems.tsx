@@ -1,7 +1,7 @@
 'use client';
 
 import { Products } from "@/type/products.type";
-import ProductCard from "../homepage/ProductCard";
+import ProductCard from "../product/ProductCard";
 import { ChangeEvent, useState } from "react";
 
 interface CategoryItemsProps {
