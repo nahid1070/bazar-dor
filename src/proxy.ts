@@ -15,5 +15,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/profile"], // Specify the routes the middleware applies to
+
+    matcher: [
+        "/product/:path",
+        "/profile"
+    ], // Specify the routes the middleware applies to
 };
