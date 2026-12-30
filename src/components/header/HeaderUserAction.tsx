@@ -55,9 +55,7 @@ function HeaderUserAction() {
 
                 {/* User Profile Card */}
                 <div className="flex flex-col items-start justify-start">
-                    <div className={`card border p-4 w-60 border-base-300 justify-start bg-base-100 
-                        shadow-lg rounded-2xl absolute top-13 right-0 z-10 flex flex-col 
-                        ${open ? 'block' : 'hidden'}`}>
+                    <div className={`card border p-4 w-60 border-base-300 justify-start bg-base-100 shadow-lg rounded-2xl absolute top-13 right-0 z-10 flex flex-col ${open ? 'block' : 'hidden'}`}>
 
                         <h4 className="text-sm text-gray-300 text-left">
                             {session.user.name}
@@ -67,17 +65,15 @@ function HeaderUserAction() {
                         </p>
 
                         {/* My Profile & Signout Buttons */}
-                        <Link href={'/profile'}>
-                            <button className="btn btn-ghost font-normal justify-start 
-                                btn-sm text-base rounded-xl">
-                                আমার প্রোফাইল
-                            </button>
+                        <Link
+                            href={'/profile'}
+                            className="btn btn-ghost font-normal justify-start btn-sm text-base rounded-xl">
+                            আমার প্রোফাইল
                         </Link>
                         
                         <button
                             onClick={signOutHandler} 
-                            className="btn btn-ghost font-normal text-red-700 justify-start 
-                            btn-sm text-base rounded-xl">
+                            className="btn btn-ghost font-normal text-red-700 justify-start btn-sm text-base rounded-xl">
                             ↩︎ সাইন আউট
                         </button>
 
@@ -89,20 +85,16 @@ function HeaderUserAction() {
             <>
             {/* If user not Logged In */}
             <div className="flex gap-1">
-                <Link
-                    href={'/signin'} 
-                    className="btn btn-ghost text-base font-normal md:font-medium 
-                    btn-sm md:btn-md"
-                >
-                সাইন ইন
+               <Link
+                    href={'/signin'}
+                    className="btn btn-ghost text-base font-normal md:font-medium btn-sm md:btn-md">
+                        সাইন ইন
                 </Link>
 
                 <Link
-                    href={'/signup'} 
-                    className="btn bg-[#05893e] text-white md:font-medium 
-                    btn-sm md:btn-md rounded-lg text-base font-normal"
-                >
-                    সাইন আপ
+                    href={'/signup'}
+                    className="btn bg-[#05893e] text-white md:font-medium btn-sm md:btn-md rounded-lg text-base font-normal">
+                        সাইন আপ
                 </Link>
             </div>
 

@@ -5,8 +5,7 @@ function Logo() {
     return (
         <>
         <div 
-            className="bg-[#05893e] w-11 h-11 rounded-xl 
-            flex justify-center items-center">
+            className="bg-[#05893e] w-11 h-11 rounded-xl flex justify-center items-center">
             <span>🛒</span>
         </div>
 
