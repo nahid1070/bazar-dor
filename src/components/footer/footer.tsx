@@ -2,7 +2,7 @@
 function Footer() {
 
     return (
-        <footer className="border-t-base-300 bg-base-100 py-4 text-sm 
+        <footer className="border-t border-t-base-300 bg-[#FAFCFA] py-5 text-sm md:text-base 
         text-base-content/70">
             <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
                 <div>

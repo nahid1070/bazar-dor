@@ -81,8 +81,8 @@ function ProductCard({ product } : ProductCardProps ) {
     return (
         <Link
             href={`/product/${product.id}`}
-            className="card border p-3 border-base-300 bg-base-100/95 rounded-2xl 
-        transition ease-in-out duration-200 hover:border-[#05893e] hover:shadow-sm">
+            className="bg-[#FAFCFA] card border p-3 border-base-300 rounded-2xl 
+            transition ease-in-out duration-200 hover:border-[#05893e] hover:shadow-sm">
             {/* Image & Unit */}
             <div className="flex gap-2 items-center">
                 <div className="bg-[#F0F5F0] p-4 rounded-2xl">

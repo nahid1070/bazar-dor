@@ -35,14 +35,14 @@ function ProductMarketSummary( { productMarket } : SummaryItemCardProps ) {
 
 
     return (
-        <div className="bg-base-100 border border-base-300 p-4 rounded-2xl">
+        <div className="bg-[#FAFCFA] border border-base-300 p-4 rounded-2xl">
             <h2 className="text-xl font-medium mb-3">দামের সারসংক্ষেপ</h2>
 
             {/* Summary Items */}
             <div className="grid md:grid-cols-3 gap-4">
 
                 {/* Minimum Price Card Item */}
-                <div className="bg-base-100 border border-base-300 p-5 rounded-2xl">
+                <div className="border border-base-300 p-5 rounded-2xl">
                     <p className="text-gray-500 text-sm">সর্বনিম্ন দাম</p>
                     <h4 className="font-medium text-green-700 text-3xl">
                         { toBanglaNumber( minMarketPrice.toString() ) } 
@@ -52,7 +52,7 @@ function ProductMarketSummary( { productMarket } : SummaryItemCardProps ) {
                 </div>
 
                 {/* Maximum Price Card Item */}
-                <div className="bg-base-100 border border-base-300 p-5 rounded-2xl">
+                <div className="border border-base-300 p-5 rounded-2xl">
                     <p className="text-gray-500 text-sm">সর্বাধিক দাম</p>
                     <h4 className="font-medium text-red-700 text-3xl">
                         { toBanglaNumber( maxMarketPrice.toString() ) } 
@@ -62,7 +62,7 @@ function ProductMarketSummary( { productMarket } : SummaryItemCardProps ) {
                 </div>
 
                 {/* Average Price Card Item */}
-                <div className="bg-base-100 border border-base-300 p-5 rounded-2xl">
+                <div className="border border-base-300 p-5 rounded-2xl">
                 <p className="text-gray-500 text-sm">গড় দাম</p>
                     <h4 className="font-medium text-green-700 text-3xl">
                         { toBanglaNumber( avgMarketPrice.toString() ) } 

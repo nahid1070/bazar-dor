@@ -7,7 +7,7 @@ function Header() {
 
     return(
         <>
-        <header className="bg-base-100/95 py-1 md:py-3 border-b border-base-300 backdrop-blur z-10">
+        <header className="bg-[#FAFCFA] py-1 md:py-3 border-b border-base-300 backdrop-blur z-10">
             {/* Logo and Action Button Bar */}
             <div className="max-w-6xl mx-auto flex justify-between items-center px-3 py-3">
                 <Link href={'/'} className="flex gap-2 items-center">

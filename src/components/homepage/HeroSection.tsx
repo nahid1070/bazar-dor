@@ -5,7 +5,7 @@ function HeroSection() {
 
     return(
         <>
-        <section className="flex bg-base-100/95 border border-base-300 
+        <section className="flex bg-[#FAFCFA] border border-base-300 
         rounded-2xl px-5 py-10 flex-col lg:flex-row">
 
             <div className="w-full lg:w-1/2">
