@@ -2,8 +2,13 @@ import Link from "next/link";
 import HeaderUserAction from "./HeaderUserAction";
 import Logo from "./Logo";
 import Navbar from "./Navbar";
+import { Nav } from "@/type/nav.type";
 
-function Header() {
+async function Header() {
+
+    // fetching Categories for Navigation
+    const res = await fetch('https://openapi.programming-hero.com/api/bazardor/categories');
+    const navData:Nav[] = await res.json();
 
     return(
         <>
@@ -23,7 +28,7 @@ function Header() {
 
             {/* Menu Bar */}
             <div>
-                <Navbar />
+                <Navbar navData={navData} />
             </div>
         </header>
         </>
