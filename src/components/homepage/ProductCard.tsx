@@ -14,60 +14,90 @@ function ProductCard({ product } : ProductCardProps ) {
     };
 
     // Coverting Unit to Bengali unit
-    let productUnit = 'প্রতি ';
+    const convertUnitToBengali = (product : Products) => {
 
-    switch(product.unit) {
-        case 'kg' :
-            productUnit += 'কেজি';
-        break;
+        let productUnit = '';
 
-        case 'litre' :
-            productUnit += 'লিটার';
-        break;
+        switch(product.unit) {
+            case 'kg' :
+                productUnit += 'কেজি';
+            break;
 
-        case 'dozen' :
-            productUnit += 'ডজন';
-        break;
+            case 'litre' :
+                productUnit += 'লিটার';
+            break;
 
-         case 'piece' :
-            productUnit += 'পিস';
-        break;
+            case 'dozen' :
+                productUnit += 'ডজন';
+            break;
+
+            case 'piece' :
+                productUnit += 'পিস';
+            break;
+        }
+
+        return productUnit;
+
     }
 
-    // Pricing Up and Down Symbol
-    const productPrice = Math.abs(product.change.pct);
-    let priceSymble = '';
+    // Making dynamic Ratio Symble
+    const dynamicRatioSymble = (symble : string) => {
 
-    let priceRatio = '';
+        let ratioSymble = '';
 
-    if (product.change.dir === 'up') {
-        priceSymble = ' ▲ ';
-    } else if (product.change.dir === 'down') {
-        priceSymble = ' ▼ ';
-    } else{
-        priceSymble = ' — 0.'; 
+        if (symble === 'up') {
+           ratioSymble = '▲';
+
+        } else if (symble === 'down') {
+            ratioSymble = '▼';
+
+        } else{
+            ratioSymble = '— ';
+
+        }
+
+        return ratioSymble;
     }
 
-    priceRatio = priceSymble + productPrice + '%';
+
+    // Convert Percentage price value to Bengali
+    const covertPctToBengali = (pct : number) => {
+       // Removing the Minus
+        const positivePct = Math.abs(pct);
+
+        // Converting to Bengali
+        const covertRatioToBN = new Intl.NumberFormat('bn-BD', {
+            style: 'percent',
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 2
+            
+        }).format(positivePct / 100)
+
+
+        return covertRatioToBN;
+
+    }
         
 
     return (
         <Link
             href={`/product/${product.id}`}
             className="card border p-3 border-base-300 bg-base-100/95 rounded-2xl 
-        transition ease-in-out duration-200 hover:border-[#05893e] hover:shadow-sm"
-        >
+        transition ease-in-out duration-200 hover:border-[#05893e] hover:shadow-sm">
+            {/* Image & Unit */}
             <div className="flex gap-2 items-center">
                 <div className="bg-[#F0F5F0] p-4 rounded-2xl">
                     <span className="text-2xl">{product.image}</span>
                 </div>
                 <div>
                     <h3 className="text-xl font-medium">{product.nameBn}</h3>
-                    <p className="text-base-content/60">{productUnit}</p>
+                    <p className="text-base-content/60">প্রতি {convertUnitToBengali(product)}</p>
                 </div>
             </div>
-
+            
+            {/* Todays Price */}
             <div className="flex items-center justify-between mt-2">
+                {/* Price */}
                 <div>
                     <h4 className="text-base-content/60">আজকের দাম</h4>
                     <h2 className="text-xl font-bold">
@@ -76,12 +106,14 @@ function ProductCard({ product } : ProductCardProps ) {
                     </h2>
                 </div>
 
+                {/* Percentage */}
                 <span 
                     className=
                     {`badge bg-[#F0F5F0] ${product.change.dir === 'up' ? 
                         'text-red-700/80' : product.change.dir === 'down' ? 
                         'text-green-700/80' : ''} rounded-2xl `}>
-                    {priceRatio}
+                    {dynamicRatioSymble(product.change.dir)}
+                    {covertPctToBengali(product.change.pct)}
                 </span>
             </div>
         </Link>

@@ -45,8 +45,8 @@ async function MarqueeContent() {
 
     }
 
-    // Making dynamic Pricing Symble
-    const dynamicSymble = (symble : string) => {
+    // Making dynamic Ratio Symble
+    const dynamicRatioSymble = (symble : string) => {
 
         let ratioSymble = '';
 
@@ -91,7 +91,7 @@ async function MarqueeContent() {
                             {/* Unit Value */}
                             <span>{markque.today} </span><span>টাকা/{convertUnitToBengali(markque)} </span>
                             {/* Icon and Ratio */}
-                            <span className={markque.change.dir === 'up' ? 'text-red-700' : 'text-green-700'}>{dynamicSymble(markque.change.dir)}</span>
+                            <span className={markque.change.dir === 'up' ? 'text-red-700' : 'text-green-700'}>{dynamicRatioSymble(markque.change.dir)}</span>
                             <span>{covertRatioToBengali(markque.change.pct)}%</span>
                         </li> 
                     )
