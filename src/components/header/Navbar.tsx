@@ -16,15 +16,15 @@ function Navbar({ navData }: NavbarProps) {
     
 
     return (
-        <nav className="max-w-6xl mx-auto border-t border-base-200">
-            <ul className="flex gap-2 overflow-x-auto py-2">
+        <nav className="max-w-6xl mx-auto">
+            <ul className="flex flex-row gap-1 overflow-x-auto items-center py-2 md:-mb-3">
                 {
                     navData.map( 
                         navItem => 
                         <li key={navItem.id}>
                             <Link 
                                 href={`/category/${navItem.slug}`} 
-                                className={`btn btn-sm rounded-lg text-sm ${pathname.includes(navItem.slug) ? 'btn-primary' : 'btn-ghost'}`}>
+                                className={`btn btn-sm rounded-lg text-sm whitespace-nowrap ${pathname.includes(navItem.slug) ? 'btn-primary' : 'btn-ghost'}`}>
                                 {navItem.icon} {navItem.nameBn}
                             </Link>
                         </li> 

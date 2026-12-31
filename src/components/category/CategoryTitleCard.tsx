@@ -14,7 +14,7 @@ function CategoryTitleCard({ singleCategoryData, categoryLength } : SingleCatego
     };
 
     return (
-        <div className="card border p-5 border-base-300 bg-base-100/95 rounded-2xl 
+        <div className="bg-[#FAFCFA] card border p-5 border-base-300 rounded-2xl 
         transition ease-in-out duration-200">
             <div className="flex gap-1 items-center">
                 <div className="p-1 rounded-2xl">
