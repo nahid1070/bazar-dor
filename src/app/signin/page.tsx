@@ -63,7 +63,7 @@ function SignInPage() {
                     className="w-full md:max-w-md"
                 >
                     <fieldset 
-                        className="w-full md:max-w-md fieldset bg-base-100 border-base-300 
+                        className="w-full md:max-w-md fieldset bg-[#FAFCFA] border-base-300 
                         rounded-xl border px-4 py-6 text-base flex
                         flex-col gap-4"
                     >

@@ -13,29 +13,14 @@ interface FormType {
     confirmPassword?: string;
 }
 
-interface FormErrorsType {
-    allError: boolean,
-    nameError: boolean,
-    emailError: boolean,
-    passwordError: boolean,
-    confirmPasswordError: boolean
-}
-
 function SignUpage() {
 
-    // // Declaring State to Handle the Form Errors
-    // const [error, setError] = useState<FormErrorsType>({
-    //     allError: false,
-    //     nameError: false,
-    //     emailError: false,
-    //     passwordError: false,
-    //     confirmPasswordError: false
-    // });
 
-    // // Declaring State to Handle Form Data
-    // const [formSubmittedData, setformSubmittedData] = useState<FormType>();
-
-    // console.log(formSubmittedData);
+    // Declaring State to Handle Form Errors
+    const [nameError, setNameError] = useState(false);
+    const [emailError, setEmailError] = useState(false);
+    const [passwordError, setPasswordError] = useState(false);
+    const [confirmPasswordError, setconfirmPasswordError] = useState(false);
 
 
     // SignUp Form Handler
@@ -51,11 +36,63 @@ function SignUpage() {
         const {name, email, password, confirmPassword} = signUpData;
 
 
+        // SignUp Form Validation - Error Handling
+        // Name Error
+        if ( !name || name.length < 2 ) {
+            
+            setNameError(true);
+
+        } else {
+
+            setNameError(false);
+
+        }
+
+        // Email Error
+        if ( !email ) {
+
+            setEmailError(true);
+
+        } else {
+
+            setEmailError(false);
+        }
+
+        // Password Error
+        if ( !password || password.length < 8) {
+            
+            setPasswordError(true);
+
+        } else {
+           setPasswordError(false);
+
+        }
+
+        // Confirm Password Error
+        if ( confirmPassword !== password ) {
+
+            setconfirmPasswordError(true);
+
+        } else {
+
+            setconfirmPasswordError(false);
+        }
+
+        // Showing Toast if any fields got errors and return 0
+        if (!name || !email || !password || !confirmPassword 
+            || password !== confirmPassword) {
+
+            toast.error("ফর্মের তথ্য ঠিক করে আবার চেষ্টা করুন।");
+
+            return 0;
+        }
+
+
         //Creating SignUp Functionality using BetterAuth
         const {data, error} = await signUp.email({
-            name: signUpData.name,
-            email: signUpData.email,
-            password: signUpData.password,
+            name: name,
+            email: email,
+            password: password,
 
             callbackURL: '/'
         });
@@ -67,11 +104,18 @@ function SignUpage() {
             redirect('/');
         }
 
-        if (error) {
+        // If SignUp got any errors
+        if ( error ) {
+
+            // Display toast if email exist
+            if ( error.status === 422 ){
+                toast.error("এই ইমেইল দিয়ে আগে থেকেই একটি অ্যাকাউন্ট আছে। সাইন ইন করে নিন।");
+                return 0;
+            }
+
+            // Display toast if get other errors
             toast.error(error.message as string);
         }
-
-        console.log(data, error)
         
     }
 
@@ -90,9 +134,9 @@ function SignUpage() {
             <div className="flex justify-center mt-4">
                 <form onSubmit={singUpFormHandler}>
                     <fieldset 
-                        className="fieldset bg-base-100 border-base-300 
+                        className="bg-[#FAFCFA] fieldset border-base-300 
                         rounded-xl border text-base flex
-                        flex-col gap-4 px-5 py-6"
+                        flex-col gap-4 px-5 py-6 max-w-md"
                     >
 
                         {/* Name */}
@@ -107,8 +151,9 @@ function SignUpage() {
                                 className={`input w-full rounded-lg`} 
                                 placeholder="যেমন: রহিম উদ্দিন"
                             />
+                            {/* Error Handling */}
                             {
-                               
+                               (nameError) &&
                                 <span className={`text-sm text-error`}>
                                     নাম কমপক্ষে ২ অক্ষরের হতে হবে।
                                 </span>
@@ -127,6 +172,13 @@ function SignUpage() {
                                 className={`input w-full rounded-lg `} 
                                 placeholder="you@example.com" 
                             />
+                            {/* Error Handling */}
+                            {
+                               (emailError) &&
+                                <span className={`text-sm text-error`}>
+                                    সঠিক ইমেইল ঠিকানা দিন।
+                                </span>
+                            }
                         </div>
                         
                         {/* Password */}
@@ -142,6 +194,13 @@ function SignUpage() {
                                 placeholder="কমপক্ষে ৮ অক্ষর" 
                                 
                             />
+                            {/* Error Handling */}
+                            {
+                               (passwordError) &&
+                                <span className={`text-sm text-error`}>
+                                    পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।
+                                </span>
+                            }
                         </div>
                         
                         {/* Confrim Password */}
@@ -156,6 +215,13 @@ function SignUpage() {
                                 placeholder="আবার লিখুন"
                                  
                             />
+                             {/* Error Handling */}
+                            {
+                               (confirmPasswordError) &&
+                                <span className={`text-sm text-error`}>
+                                    দুটি পাসওয়ার্ড মিলছে না।
+                                </span>
+                            }
                         </div>
                         
                         {/* SignUp Button */}
