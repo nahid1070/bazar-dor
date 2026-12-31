@@ -3,12 +3,16 @@
 import { signOut, updateUser, useSession } from "@/lib/auth-client";
 import { CircleUserRound } from "lucide-react";
 import { redirect } from "next/navigation";
+import { useState } from "react";
 import toast from "react-hot-toast";
 
 function ProfilePage () {
 
     // Session Handling
     const { data:session } = useSession();
+
+    // Declaring State to handle form errors
+    const [hasError, setHasError] = useState(false);
 
     // Handle Update UserInfo
     const handleUpdateUser = async (event: React.SubmitEvent<HTMLFormElement>) => {
@@ -17,7 +21,18 @@ function ProfilePage () {
 
         // Getting the form data
         const formData = new FormData(event.target);
-        const updateUserData = Object.fromEntries(formData.entries());
+        const updateUserData = Object.fromEntries(formData.entries()) as {name: string};
+
+        // Form Validation
+        if (!updateUserData.name || updateUserData.name.length < 2) {
+
+            setHasError(true);
+            return 0;
+
+        } else {
+            setHasError(false);
+            
+        }
 
         // Update using BetterAuth
         const { data:updated } = await updateUser({
@@ -25,14 +40,14 @@ function ProfilePage () {
         });
 
         // Displaying a Toast If user updated Successfully
-        if (updated){
+        if ( updated ){
             toast.success("নাম সফলভাবে হালনাগাদ হয়েছে।");
         }
 
     }
 
-    // Handle Logout Functionality
-        // Handle Signout Functionality
+
+    // Handle Signout Functionality
     const signOutHandler = async () => {
         const { data:logout } = await signOut();
         toast.success('সফলভাবে সাইন আউট হয়েছে।');
@@ -97,10 +112,14 @@ function ProfilePage () {
                         <label className="label text-xl">নাম</label>
                         <input 
                             type="text" 
-                            className="input w-full rounded-lg"
+                            className={`${hasError && 'border border-red-600'} input w-full rounded-lg`}
                             name="name"
                             placeholder="নাম"
                         />
+                        {
+                            hasError && 
+                            <span className="text-sm text-red-600">নাম কমপক্ষে ২ অক্ষরের হতে হবে।</span>
+                        }
 
                         <button className="btn btn-neutral rounded-lg 
                         bg-[#05893e] border-0 text-white mt-4">

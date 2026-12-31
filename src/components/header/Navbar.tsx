@@ -12,7 +12,6 @@ function Navbar({ navData }: NavbarProps) {
 
     // Getting the URL Path
     const pathname = usePathname();
-    console.log(pathname);
     
 
     return (
