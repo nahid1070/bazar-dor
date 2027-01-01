@@ -218,10 +218,13 @@ function SignInPage() {
 
                         {/* SignIn Button */}
                         <button
-                            disabled={loading}
-                            className="btn bg-[#05893e] hover:bg-[#057a38] text-white rounded-lg 
+                            disabled={loading || googleLoading || githubLoading}
+                            className="btn btn-primary text-white rounded-lg 
                             shadow-sm">
-                            { loading && <span className="loading loading-spinner loading-sm"></span> }সাইন ইন
+
+                            { loading && <span className="loading loading-spinner loading-sm"></span> }
+                            সাইন ইন
+
                         </button>
 
                         <div className="divider text-base-content/90 m-2 text-sm">অথবা</div>
@@ -232,7 +235,7 @@ function SignInPage() {
                             <button
                                 onClick={googleSignInHandler}
                                 type="button" 
-                                disabled={loading || googleLoading}
+                                disabled={loading || googleLoading || githubLoading}
                                 className="btn btn-outline rounded-lg btn-sm md:btn-md">
                                 {
                                     !googleLoading &&
@@ -249,7 +252,7 @@ function SignInPage() {
                             <button
                                 onClick={githubSignInHandler}
                                 type="button"
-                                disabled={loading || googleLoading} 
+                                disabled={loading || googleLoading || githubLoading} 
                                 className="btn btn-outline rounded-lg btn-sm md:btn-md">
 
                                 {   
