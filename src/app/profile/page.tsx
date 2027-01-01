@@ -98,7 +98,7 @@ function ProfilePage () {
                         </div>
                     }
 
-                    <div className="flex flex-col justify-start items-center text-center md:text-left mb-2">
+                    <div className="flex flex-col justify-center items-start text-center md:text-left mb-2">
                         <h4 className="font-medium text-xl text-left">
                             {session?.user.name}
                         </h4>
