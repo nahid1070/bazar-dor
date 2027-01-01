@@ -97,7 +97,7 @@ function SignInPage() {
             }
     
             // If SignIn got any error
-            if ( error ) {
+            if ( error && password ) {
                 toast.error("ইমেইল অথবা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।");
             }
         }

@@ -2,7 +2,6 @@
 
 import { signOut, updateUser, useSession } from "@/lib/auth-client";
 import { CircleUserRound } from "lucide-react";
-import Image from "next/image";
 import { redirect } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -80,7 +79,11 @@ function ProfilePage () {
                     {
                         session?.user.image &&
                         <div className="w-20 h-20">
-                            <img src={session?.user.image} alt="Profile Image" className="object-cover w-full h-full"/>
+                            <img 
+                                src={session?.user.image} 
+                                alt="Profile Image" 
+                                className="object-cover w-full h-full"
+                            />
                         </div>
                     }
 
@@ -95,7 +98,7 @@ function ProfilePage () {
                         </div>
                     }
 
-                    <div className="flex flex-col items-center text-center md:text-left mb-2">
+                    <div className="flex flex-col justify-start items-center text-center md:text-left mb-2">
                         <h4 className="font-medium text-xl">
                             {session?.user.name}
                         </h4>
