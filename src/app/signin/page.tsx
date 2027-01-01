@@ -17,6 +17,12 @@ function SignInPage() {
     const [emailError, setEmailError] = useState(false);
     const [passwordError, setPasswordError] = useState(false);
 
+    // Declaring Loading State to Handle Login delay
+    const [loading, setLoading] = useState(false);
+
+    // Declaring Google Loading State to Handle Google Signin
+    const [googleLoading, setGoogleLoading] = useState(false);
+
 
     // SignIn Form Handler
     const signInFormHandler = async (event : React.SubmitEvent<HTMLFormElement>) => {
@@ -57,13 +63,30 @@ function SignInPage() {
         if (!emailError && !passwordError) {
 
             // SignIn Functionality using BatterAuth
-            const {data, error} = await signIn.email({
+            const {data, error} = await signIn.email(
+                
+                {
+                    email: email,
+                    password: password,
+        
+                    callbackURL: '/'
+                },
 
-                email: email,
-                password: password,
-    
-                callbackURL: '/'
-            });
+                {
+                    onRequest: () => {
+                        setLoading(true) // Enabling Loading on Re
+                    },
+
+                    onSuccess: () =>{
+                        setLoading(false);
+                    },
+
+                    onError: () => {
+                        setLoading(false);
+                    }
+
+                }
+            );
     
             // If SignIn Successful
             if ( data ) {
@@ -81,13 +104,20 @@ function SignInPage() {
     // Google SignIn Handler
     const googleSignInHandler = async () => {
 
+        // Enabling the Loader
+        setGoogleLoading(true);
+
         const { data } = await signIn.social({
+            
             provider: 'google',
             
         });
 
         // Triggering a Toast on Success
         if ( data ) {
+            
+            // Disabling the Loader
+            setGoogleLoading(false);
 
             toast.success("অ্যাকাউন্ট তৈরি হয়েছে! স্বাগতম।");
             redirect('/');
@@ -175,9 +205,11 @@ function SignInPage() {
                         </div>
 
                         {/* SignIn Button */}
-                        <button className="btn bg-[#05893e] hover:bg-[#057a38] text-white rounded-lg 
-                        shadow-sm">
-                            সাইন ইন
+                        <button
+                            disabled={loading}
+                            className="btn bg-[#05893e] hover:bg-[#057a38] text-white rounded-lg 
+                            shadow-sm">
+                            { loading && <span className="loading loading-spinner loading-sm"></span> }সাইন ইন
                         </button>
 
                         <div className="divider text-base-content/90 m-2 text-sm">অথবা</div>
@@ -190,6 +222,7 @@ function SignInPage() {
                                 type="button" 
                                 className="btn btn-outline rounded-lg btn-sm md:btn-md">
                                 <svg aria-label="Google logo" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g><path d="m0 0H512V512H0" fill="#fff"></path><path fill="#34a853" d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"></path><path fill="#4285f4" d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"></path><path fill="#fbbc02" d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"></path><path fill="#ea4335" d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"></path></g></svg>
+                                { googleLoading && <span className="loading loading-spinner loading-sm"></span>}
                                 Google দিয়ে চালিয়ে যান
                             </button>
 
