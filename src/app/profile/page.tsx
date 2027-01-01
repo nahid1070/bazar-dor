@@ -79,8 +79,8 @@ function ProfilePage () {
 
                     {
                         session?.user.image &&
-                        <div>
-                            <img src={session?.user.image} alt="Profile Image" />
+                        <div className="w-20 h-20">
+                            <img src={session?.user.image} alt="Profile Image" className="object-cover w-full h-full"/>
                         </div>
                     }
 
@@ -95,7 +95,7 @@ function ProfilePage () {
                         </div>
                     }
 
-                    <div className="text-center md:text-left mb-2">
+                    <div className="flex flex-col items-center text-center md:text-left mb-2">
                         <h4 className="font-medium text-xl">
                             {session?.user.name}
                         </h4>

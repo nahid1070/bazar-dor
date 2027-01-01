@@ -44,9 +44,25 @@ function HeaderUserAction() {
                     onClick={handleProfileDetailCard}
                     className="btn btn-ghost rounded-lg flex justify-end 
                     items-center">
-                    <span>
-                        <CircleUserRound size={35} color="#05893e" strokeWidth={1.25} />
-                    </span>
+
+                    {
+                        session?.user.image &&
+                        <div className="w-15 h-15">
+                            <img 
+                                src={session?.user?.image} 
+                                alt="Profile Image" 
+                                className="object-cover w-full h-full"
+                            />
+                        </div>
+                    }
+
+                    {
+                        !session.user.image &&
+                        <span>
+                            <CircleUserRound size={35} color="#05893e" strokeWidth={1.25} />
+                        </span>
+                    }
+
                     {session.user.name} 
                     <span>
                         <ChevronDown size={20} color="#999999" strokeWidth={3} />
