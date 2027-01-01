@@ -9,6 +9,13 @@ const db = client.db('db-bazar-dor-project');
 export const auth = betterAuth({
     baseURL: process.env.BETTER_AUTH_URL,
 
+    account: {
+        accountLinking: {
+            enabled: true,
+            trustedProviders: ['google', 'github']
+        }
+    },
+
     emailAndPassword: { 
         enabled: true, 
     },
