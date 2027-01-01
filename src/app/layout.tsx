@@ -21,7 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       data-theme="light"
       lang="en"
-      className={`${notoSans.className} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${notoSans.className} h-full antialiased scroll-smooth`}
     >
       <body className="bg-[#F0F5F0] text-base-content">
         <div className="flex min-h-screen flex-col gap-10">
