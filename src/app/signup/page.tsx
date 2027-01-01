@@ -125,8 +125,10 @@ function SignUpage() {
 
         // Triggering a Toast on Success
         if ( data ) {
+
             toast.success("অ্যাকাউন্ট তৈরি হয়েছে! স্বাগতম।");
             redirect('/');
+            
         }
 
         // If SignUp got any errors
@@ -352,7 +354,7 @@ function SignUpage() {
                                     <span 
                                         className="loading loading-spinner loading-sm">
                                     </span> }
-                                    
+
                                 GitHub দিয়ে চালিয়ে যান
 
                             </button>
