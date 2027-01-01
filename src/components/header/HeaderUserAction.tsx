@@ -47,7 +47,7 @@ function HeaderUserAction() {
 
                     {
                         session?.user.image &&
-                        <div className="w-15 h-15">
+                        <div className="w-10 h-10">
                             <img 
                                 src={session?.user?.image} 
                                 alt="Profile Image" 
