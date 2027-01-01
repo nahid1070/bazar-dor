@@ -21,4 +21,6 @@ export interface Products {
     markets: [
         Markets
     ]
+
+    error?: string;
 }

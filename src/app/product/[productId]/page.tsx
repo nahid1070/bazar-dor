@@ -3,6 +3,7 @@ import ProductMarketSummary from "@/components/product/ProductMarketSummary";
 import ProductPageTitleCard from "@/components/product/ProductPageTitleCard";
 import { Products } from "@/type/products.type";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
 interface ProductDetailPageProps {
     params: {
@@ -21,6 +22,13 @@ async function ProductDetailPage({ params } : ProductDetailPageProps) {
 
     const productDetailData:Products = await productRes.json();
 
+    // Handling the wrong path or product error
+    const { error }  = productDetailData;
+
+    if ( error ) { 
+        notFound(); // Redirecting to the Not Found Page
+    }
+
     // Product Category Slug
     const productCategorySlug = productDetailData.category;
 
@@ -32,6 +40,7 @@ async function ProductDetailPage({ params } : ProductDetailPageProps) {
 
     // Product Market Data
     const productMarket = productDetailData.markets;
+
 
     return (
         <div className="flex flex-col gap-5">

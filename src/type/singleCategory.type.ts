@@ -3,4 +3,6 @@ export interface SingleCategory {
     slug: string;
     nameBn: string;
     icon: string;
+
+    error?: string;
 }

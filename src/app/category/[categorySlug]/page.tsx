@@ -2,6 +2,7 @@ import CategoryItems from "@/components/category/CategoryItems";
 import CategoryTitleCard from "@/components/category/CategoryTitleCard";
 import { Products } from "@/type/products.type";
 import { SingleCategory } from "@/type/singleCategory.type";
+import { notFound } from "next/navigation";
 
 async function CategoryDetailPage({ params } : { params: { categorySlug: string} }) {
 
@@ -17,6 +18,10 @@ async function CategoryDetailPage({ params } : { params: { categorySlug: string}
 
     const categoryData:Products[] = await categoryRes.json();
 
+    // Handling Category wrong path or data error
+    if (singleCategoryData.error || categoryData.length <= 0) {
+        notFound() // Redirecting to Not Found Page
+    } 
 
     // Category Length
     const categoryLength = categoryData.length;
