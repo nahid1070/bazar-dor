@@ -10,7 +10,6 @@ function TodaysDate() {
         day: 'numeric',
         weekday: 'long',
         timeZone: 'Asia/Dhaka',
-        second: 'numeric'
     })
 
     return (
